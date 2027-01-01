@@ -1,0 +1,233 @@
+/// Measures that draw, colour or word something on the page. The numbers they use all come from Metrics.
+table Charts
+	lineageTag: 7b7cc8a6-c33f-5792-918b-60316fe7bd32
+
+	measure 'Net Revenue Headline' = IF ( NOT ISBLANK ( [Net Revenue] ), "₹" & FORMAT ( [Net Revenue (lakh)], "#,##0.0" ) & " lakh" )
+		displayFolder: Page text
+		lineageTag: dcb83591-5b7f-5f01-acee-7fb6ea6c527b
+
+	measure 'Refunds Headline' = IF ( NOT ISBLANK ( [Refunds Value] ), "₹" & FORMAT ( [Refunds (lakh)], "#,##0.0" ) & " lakh" )
+		displayFolder: Page text
+		lineageTag: f1a10cc6-76ea-5eee-8660-9fac081f39cd
+
+	measure 'Net Sales Headline' = IF ( NOT ISBLANK ( [Net Sales] ), "₹" & FORMAT ( [Net Sales (lakh)], "#,##0.0" ) & " lakh" )
+		displayFolder: Page text
+		lineageTag: b0c013f4-27f6-5170-9b0a-3cd7f482b34b
+
+	measure 'Returns Note' = FORMAT ( [Return Count] + 0, "#,##0" ) & " returns, ₹" & FORMAT ( [Refunds (lakh)] + 0, "#,##0.0" ) & " lakh refunded"
+		displayFolder: Page text
+		lineageTag: d84aa909-fd0f-5a15-a739-ba7a1b61e0e7
+
+	measure 'Period' =
+			SELECTEDVALUE ( 'Date'[fiscal_year], "Several years" ) & ": "
+			    & FORMAT ( MIN ( 'Date'[date] ), "mmm yyyy", "en-US" ) & " to "
+			    & FORMAT ( MAX ( 'Date'[date] ), "mmm yyyy", "en-US" )
+		displayFolder: Page text
+		lineageTag: f0c46f13-3604-55ea-99a8-858fcfc44f81
+
+	measure 'Gap Colour' = IF ( [Variance to Target] < 0, "#BD4053", "#07775B" )
+		displayFolder: Colours
+		lineageTag: c96ba8fe-bb07-5d22-a26a-48936752b13b
+
+	measure 'Growth Colour' = IF ( [Net Revenue YoY %] < 0, "#BD4053", "#07775B" )
+		displayFolder: Colours
+		lineageTag: 471455dd-1200-586e-8325-74a7a71c7f5d
+
+	/// Coral for the months the misaligned Burr Grinder batch was sold: 4 October to 8 December 2025.
+	measure 'Batch Colour' =
+			IF (
+			    MIN ( 'Date'[month_start] ) >= DATE ( 2025, 10, 1 )
+			        && MIN ( 'Date'[month_start] ) <= DATE ( 2025, 12, 1 ),
+			    "#DC4F4B",
+			    "#6555E8"
+			)
+		displayFolder: Colours
+		lineageTag: ecc11e3b-f0a6-5327-bff5-46ec76343909
+
+	measure 'Burr Row Colour' = IF ( SELECTEDVALUE ( 'Product'[product_name] ) = "Burr Grinder Pro", "#F0EDFF", "#FFFFFF" )
+		displayFolder: Colours
+		lineageTag: 77df7594-2c30-57ad-9e52-6a2af79b3842
+
+	measure 'Tip Product' = SELECTEDVALUE ( 'Product'[product_name], SELECTEDVALUE ( 'Product'[category], "All products" ) )
+		displayFolder: Page text
+		lineageTag: 471ce502-3ce4-56f1-bcc2-eb12545e214b
+
+	measure 'Tip Return Rate' = FORMAT ( [Return Rate] + 0, "0.0%" ) & " return rate"
+		displayFolder: Page text
+		lineageTag: 29454522-0a74-5a0d-90c0-1a9703f84b08
+
+	/// Units from this month's sales that were later returned.
+	measure 'Units Back' =
+			CALCULATE (
+			    SUM ( Refunds[quantity] ),
+			    REMOVEFILTERS ( 'Date' ),
+			    TREATAS ( VALUES ( 'Date'[date] ), Refunds[order_date] )
+			)
+		formatString: #,##0
+		displayFolder: Page text
+		lineageTag: b8ce884a-5281-5fcc-90b6-887c81a55973
+
+	/// Filled while every region is showing.
+	measure 'All Button Fill' = IF ( COUNTROWS ( VALUES ( Region[region_name] ) ) = 3, "#6555E8", "#FFFFFF" )
+		displayFolder: Colours
+		lineageTag: 8a3e527f-41de-5b01-b0d4-7fd88e076079
+
+	measure 'All Button Ink' = IF ( COUNTROWS ( VALUES ( Region[region_name] ) ) = 3, "#FFFFFF", "#191B32" )
+		displayFolder: Colours
+		lineageTag: 5795314a-67e1-540a-b8a2-ec98e998bb39
+
+	measure 'All Button Line' = IF ( COUNTROWS ( VALUES ( Region[region_name] ) ) = 3, "#6555E8", "#8A8FA8" )
+		displayFolder: Colours
+		lineageTag: aa1b1333-22c6-584b-a250-8ad3d98aae1d
+
+	/// The gap to target in words.
+	measure 'Headline' =
+			IF (
+			    ISBLANK ( [Target] ),
+			    IF ( NOT ISBLANK ( [Net Revenue] ), "Targets are not set by channel" ),
+			    "₹" & FORMAT ( ABS ( [Variance (lakh)] ), "#,##0.0" ) & " lakh "
+			        & IF ( [Variance to Target] < 0, "short of target", "above target" )
+			)
+		displayFolder: Page text
+		lineageTag: 38ad8ab5-84c2-5a00-855a-1fa69055d729
+
+	/// Names the regions that missed target in every month shown. If none did, says how many months met it.
+	measure 'Headline Regions' =
+			VAR Missed = FILTER ( VALUES ( Region[region_name] ), [Count of Months on Target] = 0 )
+			VAR AnyMissed = COUNTROWS ( Missed ) > 0
+			VAR Names = CONCATENATEX ( FILTER ( VALUES ( Region[region_name] ), NOT AnyMissed || [Count of Months on Target] = 0 ), IF ( Region[region_name] = "India", "India", "The " & Region[region_name] ), " and ", Region[region_name], ASC )
+			VAR EveryMonth = IF ( COUNTROWS ( VALUES ( 'Date'[fy_month_number] ) ) > 1, " every month" )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Target] ),
+			        IF (
+			            AnyMissed,
+			            SUBSTITUTE ( Names, "and The ", "and " ) & " missed it" & EveryMonth,
+			            IF ( ISBLANK ( EveryMonth ), SUBSTITUTE ( Names, "and The ", "and " ) & " met it", "Met in " & [Months on Target] & " months" )
+			        ),
+			        IF ( NOT ISBLANK ( [Net Revenue] ), "Clear the channel to see the gap" )
+			    )
+		displayFolder: Page text
+		lineageTag: 5c2685c1-c153-5551-8988-390421a239e2
+
+	measure 'Headline Detail' =
+			IF ( NOT ISBLANK ( [Target] ), "₹" & FORMAT ( [Target (lakh)], "#,##0.0" ) & " lakh target. " )
+			    & IF ( NOT ISBLANK ( [Net Revenue YoY %] ), "Net Revenue " & FORMAT ( [Net Revenue YoY %], "+0.0%;-0.0%;0.0%" ) & " on last year" )
+		displayFolder: Page text
+		lineageTag: 6a3fed16-4d67-565a-a00b-cae334d4119b
+
+	/// Months where Net Revenue reached Target.
+	measure 'Count of Months on Target' =
+			IF (
+			    NOT ISBLANK ( [Target] ),
+			    COUNTROWS ( FILTER ( VALUES ( 'Date'[fy_month_number] ), [Variance to Target] >= 0 ) ) + 0
+			)
+		formatString: 0
+		displayFolder: Months
+		lineageTag: 9e2335b6-1de3-530e-a388-417d78539d2d
+
+	/// For the region table, such as 12 of 12.
+	measure 'Months on Target' =
+			IF (
+			    NOT ISBLANK ( [Target] ),
+			    [Count of Months on Target] & " of " & COUNTROWS ( VALUES ( 'Date'[fy_month_number] ) )
+			)
+		displayFolder: Months
+		lineageTag: ac0ad530-1293-586e-ac59-56c52b43fd55
+
+	/// Names the months where the total met target although a region missed it.
+	measure 'Gap Chart Note' =
+			VAR Masked =
+			    FILTER (
+			        VALUES ( 'Date'[month_start] ),
+			        [Variance to Target] >= 0
+			            && COUNTROWS ( FILTER ( VALUES ( Region[region_name] ), [Variance to Target] < 0 ) ) > 0
+			    )
+			VAR LastOne = MAXX ( Masked, 'Date'[month_start] )
+			VAR Names =
+			    CONCATENATEX ( FILTER ( Masked, 'Date'[month_start] < LastOne ), FORMAT ( 'Date'[month_start], "mmmm", "en-US" ), ", ", 'Date'[month_start], ASC )
+			        & IF ( COUNTROWS ( Masked ) > 1, " and " )
+			        & FORMAT ( LastOne, "mmmm", "en-US" )
+			VAR Ahead = CONCATENATEX ( FILTER ( VALUES ( Region[region_name] ), [Variance to Target] > 0 ), Region[region_name], " and ", Region[region_name], ASC )
+			RETURN
+			    "₹ lakh above or below target, on one scale."
+			        & IF ( COUNTROWS ( Masked ) > 0, " " & Names & " met the combined target only because " & Ahead & " made up the difference." )
+		displayFolder: Page text
+		lineageTag: 61c5f921-36df-5afe-bd6a-e2873add5bbc
+
+	/// How much of the regions' shortfall was covered by regions ahead of target.
+	measure 'Region Note' =
+			VAR Ahead = SUMX ( VALUES ( Region[region_key] ), MAX ( [Variance (lakh)], 0 ) )
+			VAR Behind = SUMX ( VALUES ( Region[region_key] ), MAX ( - [Variance (lakh)], 0 ) )
+			RETURN
+			    IF (
+			        ISBLANK ( [Target] ),
+			        "No target exists for a single channel, so the target columns are blank",
+			        IF (
+			            Ahead > 0 && Behind > 0,
+			            "Regions behind target missed it by ₹" & FORMAT ( Behind, "#,##0.0" )
+			                & " lakh. Those ahead beat it by ₹" & FORMAT ( Ahead, "#,##0.0" ) & " lakh",
+			            "Net Revenue against target"
+			        )
+			    )
+		displayFolder: Page text
+		lineageTag: a2714000-a5ca-59bc-85af-4a7319f4abaa
+
+	/// Purple when target is met, coral when it is missed.
+	measure 'Gap Bar Colour' = IF ( [Variance to Target] < 0, "#DC4F4B", "#6555E8" )
+		displayFolder: Colours
+		lineageTag: 1f2215a1-e4e1-52f8-be97-01e8a05205f7
+
+	measure 'Units Sold' = SUM ( Sales[quantity] )
+		formatString: #,##0
+		displayFolder: Grinder
+		lineageTag: 728caf68-dd1d-55ac-ae46-b6de9ca2c3a6
+
+	/// Zero, not blank, when a month had sales but nothing came back.
+	measure 'Units Returned' = IF ( [Units Sold] > 0, [Units Back] + 0 )
+		formatString: #,##0
+		displayFolder: Grinder
+		lineageTag: 14bcc44b-1d73-5a8b-b241-926d0894173c
+
+	/// The count and what it is out of, because monthly sales are small.
+	measure 'Units Label' = IF ( [Units Sold] > 0, [Units Returned] & " of " & [Units Sold] )
+		displayFolder: Grinder
+		lineageTag: ad9d7703-f352-533f-869b-8f8b8d637a5f
+
+	/// The misaligned batch is taken as units sold from 4 October to 8 December 2025.
+	measure 'Batch Headline' =
+			VAR BatchDays = FILTER ( ALL ( 'Date'[date] ), 'Date'[date] >= DATE ( 2025, 10, 4 ) && 'Date'[date] <= DATE ( 2025, 12, 8 ) )
+			RETURN
+			    CALCULATE ( [Units Back], BatchDays ) + 0 & " of " & CALCULATE ( [Units Sold], BatchDays ) + 0 & " in the faulty batch came back"
+		displayFolder: Grinder
+		lineageTag: 387c5a1f-c432-5162-b35a-23c336af2cb0
+
+	/// Units sold in the period shown, outside the batch dates.
+	measure 'Batch Others' =
+			VAR BatchDays = FILTER ( ALL ( 'Date'[date] ), 'Date'[date] >= DATE ( 2025, 10, 4 ) && 'Date'[date] <= DATE ( 2025, 12, 8 ) )
+			VAR OtherDays = EXCEPT ( VALUES ( 'Date'[date] ), BatchDays )
+			RETURN
+			    "Of the other " & CALCULATE ( [Units Sold], OtherDays ) + 0 & " sold this year, " & CALCULATE ( [Units Back], OtherDays ) + 0 & " did"
+		displayFolder: Grinder
+		lineageTag: 05578a15-2f6f-5a9b-93db-38f60458edd3
+
+	measure 'Batch Detail' =
+			VAR AllProducts = CALCULATE ( [Return Rate], REMOVEFILTERS ( 'Product' ) )
+			RETURN
+			    FORMAT ( [Return Rate] + 0, "0.0%" ) & " return rate, " & FORMAT ( DIVIDE ( [Return Rate], AllProducts ) + 0, "0.0" ) & " times the overall rate. ₹"
+			        & FORMAT ( [Refunds (lakh)] + 0, "#,##0.0" ) & " lakh refunded"
+		displayFolder: Grinder
+		lineageTag: 714978be-160e-5ec4-8bb9-032d11d41311
+
+	column placeholder
+		dataType: string
+		isHidden
+		lineageTag: 06a76223-dc24-55f9-b612-2aa60134666d
+		summarizeBy: none
+		sourceColumn: placeholder
+
+	partition Charts = m
+		mode: import
+		source =
+				#table(type table [placeholder = text], {})
+

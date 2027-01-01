@@ -1,0 +1,49 @@
+/// The order's shipping country. Row-level security filters this table.
+table Region
+	lineageTag: fe22bf36-391e-54c9-b343-908edbd83649
+
+	column region_key
+		dataType: string
+		isKey
+		isHidden
+		lineageTag: ab0985f9-391e-508a-a9ee-d089a5c2402d
+		summarizeBy: none
+		sourceColumn: region_key
+
+	column region_name
+		dataType: string
+		lineageTag: dba0d582-af77-5c91-9719-f3cd48e95f9f
+		summarizeBy: none
+		sourceColumn: region_name
+		sortByColumn: sort_order
+
+	column country_code
+		dataType: string
+		isHidden
+		lineageTag: d6637554-5bb6-5900-b45e-9c4085fdab4f
+		summarizeBy: none
+		sourceColumn: country_code
+
+	column currency
+		dataType: string
+		lineageTag: 02cba969-30df-5549-8997-6398a8733a49
+		summarizeBy: none
+		sourceColumn: currency
+
+	column sort_order
+		dataType: int64
+		isHidden
+		lineageTag: 4f0f4796-9778-5043-8fcc-a1a5a6983179
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition Region = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoFolder & "\powerbi\data\dim_region.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"region_key", type text}, {"region_name", type text}, {"country_code", type text}, {"currency", type text}, {"sort_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+

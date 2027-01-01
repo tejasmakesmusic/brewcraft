@@ -1,0 +1,84 @@
+/// One row per order line of a valid order.
+table Sales
+	lineageTag: 00baf9dc-2308-5a96-9e41-bb092175f775
+
+	column line_id
+		dataType: string
+		isHidden
+		lineageTag: 854bda98-81b7-5d96-a28d-79537158de50
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column order_key
+		dataType: string
+		isHidden
+		lineageTag: 83d8dfde-7e5f-5348-9d5d-1f777c36b969
+		summarizeBy: none
+		sourceColumn: order_key
+
+	column order_date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 26833cfe-f9c1-55e3-bceb-c0ec1c653053
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column product_key
+		dataType: string
+		isHidden
+		lineageTag: f69d3457-76d7-5f72-a951-2208a0109b12
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column customer_key
+		dataType: string
+		isHidden
+		lineageTag: dc90986a-8bbd-5914-9f21-b5e079e2abd8
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column region_key
+		dataType: string
+		isHidden
+		lineageTag: 61955529-fe13-5b7c-aa4e-ba1a55c73c8f
+		summarizeBy: none
+		sourceColumn: region_key
+
+	column channel
+		dataType: string
+		isHidden
+		lineageTag: 25a04ebc-bb19-53e9-aa73-07ffc2b06c1d
+		summarizeBy: none
+		sourceColumn: channel
+
+	column order_status
+		dataType: string
+		lineageTag: 264f0ede-c848-5ada-93cd-f6286357c271
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column quantity
+		dataType: int64
+		isHidden
+		lineageTag: dc314dd6-f8f1-560f-8390-cbe62482525d
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column net_sales_inr
+		dataType: decimal
+		isHidden
+		lineageTag: e2d518c9-6b7c-56da-8f0c-4d975dca0e9a
+		summarizeBy: none
+		sourceColumn: net_sales_inr
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoFolder & "\powerbi\data\fact_sales.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"line_id", type text}, {"order_key", type text}, {"order_date", type date}, {"product_key", type text}, {"customer_key", type text}, {"region_key", type text}, {"channel", type text}, {"order_status", type text}, {"quantity", Int64.Type}, {"net_sales_inr", Currency.Type}}, "en-US")
+				in
+				    Typed
+

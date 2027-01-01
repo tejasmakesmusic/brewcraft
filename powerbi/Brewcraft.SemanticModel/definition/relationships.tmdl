@@ -1,0 +1,48 @@
+relationship bd58c8a5-ee4b-52db-bd10-5260a0303248
+	fromColumn: Sales.order_date
+	toColumn: Date.date
+
+relationship b02e048f-f08b-59cc-9654-e929078ccb90
+	fromColumn: Sales.product_key
+	toColumn: Product.product_key
+
+relationship 4e6441c4-701a-523f-a025-de3429ce83d5
+	fromColumn: Sales.customer_key
+	toColumn: Customer.customer_key
+
+relationship d5385e9c-4bc2-5907-b523-41941826fdf9
+	fromColumn: Sales.region_key
+	toColumn: Region.region_key
+
+relationship 8b08dc34-5b1f-5a77-b809-702a194a476c
+	fromColumn: Sales.channel
+	toColumn: Channel.channel
+
+relationship 42b3712d-7edb-52e2-9ae8-50c518f58e7d
+	fromColumn: Refunds.return_date
+	toColumn: Date.date
+
+relationship 3f26840d-e1ca-5dc6-bdd3-5719163d269f
+	fromColumn: Refunds.product_key
+	toColumn: Product.product_key
+
+relationship 08ff3529-7246-59b5-bd3d-48191194691d
+	fromColumn: Refunds.customer_key
+	toColumn: Customer.customer_key
+
+relationship 5f0a7250-8eab-5d6d-8e1c-e4e867c27ac5
+	fromColumn: Refunds.region_key
+	toColumn: Region.region_key
+
+relationship 120d5bd4-b4ef-59da-b497-361d800495a4
+	fromColumn: Refunds.channel
+	toColumn: Channel.channel
+
+relationship cc1a3778-e6d7-5a76-94a4-d2195bba1655
+	fromColumn: Targets.month_start
+	toColumn: Date.date
+
+relationship bf19a7d6-de80-5035-b0d6-b9d752ffb346
+	fromColumn: Targets.region_key
+	toColumn: Region.region_key
+

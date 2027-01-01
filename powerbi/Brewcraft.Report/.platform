@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Brewcraft"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "83568a9e-7ed7-559d-baa7-1dda708bd060"
+  }
+}

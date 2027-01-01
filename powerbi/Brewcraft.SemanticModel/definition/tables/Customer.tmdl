@@ -1,0 +1,33 @@
+/// No names or emails: region security does not filter this table.
+table Customer
+	lineageTag: 63e14a71-91b9-5bbf-8f54-fa31ee6ffaa0
+
+	column customer_key
+		dataType: string
+		isKey
+		lineageTag: 1361202d-6ec4-567b-9168-90a89b68eba7
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column crm_region
+		dataType: string
+		lineageTag: 4a6b5db6-e21d-54af-b62c-3732c5b89e78
+		summarizeBy: none
+		sourceColumn: crm_region
+
+	column is_in_crm
+		dataType: boolean
+		lineageTag: a5afe6c1-e2c3-5865-8fbb-86cf5cf9e777
+		summarizeBy: none
+		sourceColumn: is_in_crm
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoFolder & "\powerbi\data\dim_customer.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_key", type text}, {"crm_region", type text}, {"is_in_crm", type logical}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,45 @@
+table Product
+	lineageTag: 9f5e7e0f-f958-559c-b735-ea772ce6e136
+
+	column product_key
+		dataType: string
+		isKey
+		isHidden
+		lineageTag: 8f3f2b24-7e8d-5c0f-8614-fd791ab3a9c9
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column product_sku
+		dataType: string
+		lineageTag: d53c1fff-579c-568a-a664-f3f69ad14d2d
+		summarizeBy: none
+		sourceColumn: product_sku
+
+	column product_name
+		dataType: string
+		lineageTag: f832b695-3eb8-5d6f-b6d6-bf2f0b8ab9e4
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		lineageTag: e3465f21-6487-50dc-8077-a11e613c91e6
+		summarizeBy: none
+		sourceColumn: category
+
+	column is_in_catalogue
+		dataType: boolean
+		lineageTag: 97bbf77a-16e1-5d13-9adf-36deef771ec1
+		summarizeBy: none
+		sourceColumn: is_in_catalogue
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoFolder & "\powerbi\data\dim_product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"product_key", type text}, {"product_sku", type text}, {"product_name", type text}, {"category", type text}, {"is_in_catalogue", type logical}}, "en-US")
+				in
+				    Typed
+

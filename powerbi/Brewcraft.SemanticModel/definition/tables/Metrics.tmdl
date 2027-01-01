@@ -1,0 +1,165 @@
+/// All measures live here. Definitions follow Finance's wording in the brief.
+table Metrics
+	lineageTag: a0e2d1b4-eb16-59a9-a735-ec58c764bd10
+
+	/// Quantity x price less line discount, on valid orders. On the order date.
+	measure 'Net Sales' = SUM ( Sales[net_sales_inr] )
+		formatString: \₹#,##0
+		displayFolder: Core
+		lineageTag: f6ca5147-b46f-5c3d-9c2a-9024ff34f57f
+
+	/// Refunds on lines of valid orders. On the return date.
+	measure 'Refunds Value' = SUM ( Refunds[refund_inr] )
+		formatString: \₹#,##0
+		displayFolder: Core
+		lineageTag: 2a975182-2e49-5eef-8afd-850d111b6f0b
+
+	/// Net Sales less Refunds. Targets are set against this.
+	measure 'Net Revenue' = [Net Sales] - [Refunds Value]
+		formatString: \₹#,##0
+		displayFolder: Core
+		lineageTag: c9a7fa32-679f-59e2-a6b9-0f5050d87675
+
+	/// Distinct valid orders. The key includes the channel because the two systems share order numbers.
+	measure Orders = DISTINCTCOUNT ( Sales[order_key] )
+		formatString: #,##0
+		displayFolder: Core
+		lineageTag: ec935c32-4a6f-5231-a258-6c7f37cfc31b
+
+	/// Net Sales per order.
+	measure AOV = DIVIDE ( [Net Sales], [Orders] )
+		formatString: \₹#,##0
+		displayFolder: Core
+		lineageTag: 62064dd5-fa93-554b-8800-ca18607c9e9c
+
+	/// Refunds over Net Sales in the same period.
+	measure 'Return Rate' = DIVIDE ( [Refunds Value], [Net Sales] )
+		formatString: 0.0%
+		displayFolder: Core
+		lineageTag: fdbc7be8-9606-53ae-a37f-3c2c39beab0d
+
+	/// The same dates one year earlier.
+	measure 'Net Revenue PY' = CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( 'Date'[date] ) )
+		formatString: \₹#,##0
+		displayFolder: Growth
+		lineageTag: dd7215b7-14c7-5396-ab3d-30ae04cd6ab3
+
+	/// Blank when either year has no data, so FY25 does not show a false number.
+	measure 'Net Revenue YoY %' =
+			VAR ThisYear = [Net Revenue]
+			VAR LastYear = [Net Revenue PY]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( ThisYear ) && NOT ISBLANK ( LastYear ),
+			        DIVIDE ( ThisYear - LastYear, LastYear )
+			    )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Growth
+		lineageTag: c0f6253c-b3e9-530d-adbb-9a21b77ea217
+
+	measure 'Orders PY' = CALCULATE ( [Orders], SAMEPERIODLASTYEAR ( 'Date'[date] ) )
+		formatString: #,##0
+		displayFolder: Growth
+		lineageTag: 0db24607-9e67-5e2a-99d0-086f3b7ccb35
+
+	/// April to date. Written out in full because TOTALYTD reads its year-end date in the locale of the PC.
+	measure 'Net Revenue FYTD' =
+			VAR LastDay = MAX ( 'Date'[date] )
+			VAR ThisFY = MAX ( 'Date'[fy_number] )
+			RETURN
+			    CALCULATE (
+			        [Net Revenue],
+			        REMOVEFILTERS ( 'Date' ),
+			        'Date'[fy_number] = ThisFY,
+			        'Date'[date] <= LastDay
+			    )
+		formatString: \₹#,##0
+		displayFolder: Growth
+		lineageTag: 8946d8a3-d453-57f3-ada8-9678e047b5b3
+
+	/// Finance sets targets by month and region only, so this is blank by product, channel, customer or day.
+	measure Target =
+			IF (
+			    ISCROSSFILTERED ( 'Product' )
+			        || ISCROSSFILTERED ( Channel )
+			        || ISCROSSFILTERED ( Customer )
+			        || ISINSCOPE ( 'Date'[date] ),
+			    BLANK (),
+			    SUM ( Targets[target_inr] )
+			)
+		formatString: \₹#,##0
+		displayFolder: Target
+		lineageTag: 15df3654-ee4b-5c79-9ce5-56740f2f5367
+
+	measure 'Variance to Target' = IF ( NOT ISBLANK ( [Target] ), [Net Revenue] - [Target] )
+		formatString: \₹#,##0
+		displayFolder: Target
+		lineageTag: 8d609add-752f-55bf-8654-e965b0c12f6c
+
+	/// Net Revenue over Target.
+	measure 'Target Attainment' = DIVIDE ( IF ( NOT ISBLANK ( [Target] ), [Net Revenue] ), [Target] )
+		formatString: 0.0%
+		displayFolder: Target
+		lineageTag: 1a57921a-b196-5bd5-9650-8f4d3a0c22b6
+
+	/// Units that came back, by the month they were sold. Shows a bad batch better than Return Rate, which uses the return date. TREATAS and not USERELATIONSHIP, which can fail under row-level security.
+	measure 'Units Returned %' =
+			VAR UnitsReturned =
+			    CALCULATE (
+			        SUM ( Refunds[quantity] ),
+			        REMOVEFILTERS ( 'Date' ),
+			        TREATAS ( VALUES ( 'Date'[date] ), Refunds[order_date] )
+			    )
+			RETURN
+			    DIVIDE ( UnitsReturned, SUM ( Sales[quantity] ) )
+		formatString: 0.0%
+		displayFolder: Returns
+		lineageTag: 50135a69-b99d-5f14-b47e-c56286ee1984
+
+	measure 'Return Count' = COUNTROWS ( Refunds )
+		formatString: #,##0
+		displayFolder: Returns
+		lineageTag: 2d4aa721-9fbf-571e-abbd-0c6bcbdd5079
+
+	measure 'Net Revenue (lakh)' = DIVIDE ( [Net Revenue], 100000 )
+		formatString: #,##0.0
+		displayFolder: In lakhs
+		lineageTag: 1335c023-5528-5555-8ad8-63a6a6fa5b02
+
+	measure 'Net Revenue PY (lakh)' = DIVIDE ( [Net Revenue PY], 100000 )
+		formatString: #,##0.0
+		displayFolder: In lakhs
+		lineageTag: d8639ff8-4a8b-526f-9fbd-0d68133cb37c
+
+	measure 'Target (lakh)' = DIVIDE ( [Target], 100000 )
+		formatString: #,##0.0
+		displayFolder: In lakhs
+		lineageTag: 50aac4cf-109a-5db5-a7f6-d60d794693b8
+
+	measure 'Variance (lakh)' = DIVIDE ( [Variance to Target], 100000 )
+		formatString: +#,##0.0;-#,##0.0;0.0
+		displayFolder: In lakhs
+		lineageTag: 8159bc7d-f08c-532b-b9be-aad0c315ce8d
+
+	measure 'Refunds (lakh)' = DIVIDE ( [Refunds Value], 100000 )
+		formatString: #,##0.0
+		displayFolder: In lakhs
+		lineageTag: dd55976f-fe7b-531b-8ad7-714b40c91bfc
+
+	measure 'Net Sales (lakh)' = DIVIDE ( [Net Sales], 100000 )
+		formatString: #,##0.0
+		displayFolder: In lakhs
+		lineageTag: 66502a2c-893b-5ceb-b992-ea350ed0ad2f
+
+	column placeholder
+		dataType: string
+		isHidden
+		lineageTag: a8f8debd-0236-50bc-86f7-7ab007cc40b8
+		summarizeBy: none
+		sourceColumn: placeholder
+
+	partition Metrics = m
+		mode: import
+		source =
+				#table(type table [placeholder = text], {})
+

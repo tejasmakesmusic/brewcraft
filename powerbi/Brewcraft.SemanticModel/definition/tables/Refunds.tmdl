@@ -1,0 +1,92 @@
+/// One row per returned line of a valid order.
+table Refunds
+	lineageTag: c08013b2-c9e2-58df-92c6-8b47a2bd634a
+
+	column return_id
+		dataType: string
+		isHidden
+		lineageTag: bc69fc8d-39a3-5641-b8e2-58ddde4bf374
+		summarizeBy: none
+		sourceColumn: return_id
+
+	column order_key
+		dataType: string
+		isHidden
+		lineageTag: 1a36de98-4e05-52bf-97b8-d4c897f4cac1
+		summarizeBy: none
+		sourceColumn: order_key
+
+	column return_date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: f7ea92ea-65d5-5650-9c43-13b43224df15
+		summarizeBy: none
+		sourceColumn: return_date
+
+	column order_date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: a8579e33-17bb-5b7b-bb97-ab3b414ba632
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column product_key
+		dataType: string
+		isHidden
+		lineageTag: dd7adcf9-5519-5cd2-bcdc-36d6f91c0678
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column customer_key
+		dataType: string
+		isHidden
+		lineageTag: 879e15b9-c87a-5d16-98ff-f7b1b88779be
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column region_key
+		dataType: string
+		isHidden
+		lineageTag: edc3e811-7db9-52ff-9265-393f397e00d1
+		summarizeBy: none
+		sourceColumn: region_key
+
+	column channel
+		dataType: string
+		isHidden
+		lineageTag: 4b7f122e-bfc0-5271-a041-ae5f8f31ec56
+		summarizeBy: none
+		sourceColumn: channel
+
+	column reason
+		dataType: string
+		lineageTag: 6e7ec498-3223-5d4e-b028-9b2c39369515
+		summarizeBy: none
+		sourceColumn: reason
+
+	column quantity
+		dataType: int64
+		isHidden
+		lineageTag: 1f44e90d-23d0-5436-9cda-f921eea64573
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column refund_inr
+		dataType: decimal
+		isHidden
+		lineageTag: fb5bcedd-d27b-5c37-b62b-bdad39447bf8
+		summarizeBy: none
+		sourceColumn: refund_inr
+
+	partition Refunds = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoFolder & "\powerbi\data\fact_refunds.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"return_id", type text}, {"order_key", type text}, {"return_date", type date}, {"order_date", type date}, {"product_key", type text}, {"customer_key", type text}, {"region_key", type text}, {"channel", type text}, {"reason", type text}, {"quantity", Int64.Type}, {"refund_inr", Currency.Type}}, "en-US")
+				in
+				    Typed
+

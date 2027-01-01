@@ -1,0 +1,62 @@
+/// FY26 Net Revenue targets by month and region, in rupees. target_inr includes the January 2026 revision.
+table Targets
+	lineageTag: 31df2b58-d807-55cd-a4bd-04f9786bfca2
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: b3093f43-8f75-5c11-ab23-99471ac221a3
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column region_key
+		dataType: string
+		isHidden
+		lineageTag: 4d1db972-9e5b-5116-ad24-f430c10dc777
+		summarizeBy: none
+		sourceColumn: region_key
+
+	column target_original_inr
+		dataType: decimal
+		isHidden
+		lineageTag: 92bd4ee6-5bc8-5949-a097-aed6b109e6e6
+		summarizeBy: none
+		sourceColumn: target_original_inr
+
+	column target_inr
+		dataType: decimal
+		isHidden
+		lineageTag: 27926f31-a51b-56c9-929b-c96686f052f8
+		summarizeBy: none
+		sourceColumn: target_inr
+
+	partition Targets = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(RepoFolder & "\data\raw\targets_FY26.xlsx"), null, true),
+				
+				    // Main sheet: regions down, months across, in lakhs. Start at the row that says Region.
+				    MainSheet = Source{[Item = "FY26 Targets", Kind = "Sheet"]}[Data],
+				    FromHeader = Table.Skip(MainSheet, each [Column1] <> "Region"),
+				    Promoted = Table.PromoteHeaders(FromHeader, [PromoteAllScalars = true]),
+				    RegionRows = Table.SelectRows(Promoted, each List.Contains({"India", "United Kingdom", "USA"}, [Region])),
+				    MonthColumns = List.Select(Table.ColumnNames(RegionRows), each Text.Length(_) = 6 and Text.At(_, 3) = "-"),
+				    Monthly = Table.SelectColumns(RegionRows, {"Region"} & MonthColumns),
+				    Unpivoted = Table.Unpivot(Monthly, MonthColumns, "Month", "Original"),
+				
+				    // Revisions sheet: Q4 US targets approved on 2 Jan 2026. These win over the main sheet.
+				    RevisionSheet = Table.PromoteHeaders(Source{[Item = "Revisions", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
+				    Revisions = Table.RenameColumns(Table.SelectColumns(RevisionSheet, {"Region", "Month", "Revised (₹ lakhs)"}), {{"Revised (₹ lakhs)", "Revised"}}),
+				    Joined = Table.NestedJoin(Unpivoted, {"Region", "Month"}, Revisions, {"Region", "Month"}, "Revision", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "Revision", {"Revised"}),
+				
+				    AddMonth = Table.AddColumn(Expanded, "month_start", each Date.FromText("01-" & [Month], [Format = "dd-MMM-yy", Culture = "en-US"]), type date),
+				    AddRegion = Table.AddColumn(AddMonth, "region_key", each Record.Field([India = "India", United Kingdom = "UK", USA = "US"], [Region]), type text),
+				    AddOriginal = Table.AddColumn(AddRegion, "target_original_inr", each [Original] * 100000, Currency.Type),
+				    AddTarget = Table.AddColumn(AddOriginal, "target_inr", each (if [Revised] = null then [Original] else [Revised]) * 100000, Currency.Type),
+				    Result = Table.SelectColumns(AddTarget, {"month_start", "region_key", "target_original_inr", "target_inr"})
+				in
+				    Result
+

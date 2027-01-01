@@ -1,0 +1,5 @@
+role India
+	modelPermission: read
+
+	tablePermission Region = Region[region_key] = "India"
+

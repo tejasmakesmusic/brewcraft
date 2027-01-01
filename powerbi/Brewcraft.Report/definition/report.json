@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU06",
+      "reportVersionAtImport": "5.55",
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Brewcraft.json",
+      "reportVersionAtImport": "5.55",
+      "type": "RegisteredResources"
+    }
+  },
+  "layoutOptimization": "None",
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "defaultDrillFilterOtherVisuals": true
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "netrevenue.png",
+          "path": "netrevenue.png",
+          "type": "Image"
+        },
+        {
+          "name": "returns.png",
+          "path": "returns.png",
+          "type": "Image"
+        },
+        {
+          "name": "Brewcraft.json",
+          "path": "Brewcraft.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ]
+}

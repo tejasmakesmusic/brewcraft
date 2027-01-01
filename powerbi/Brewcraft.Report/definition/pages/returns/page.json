@@ -1,0 +1,220 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "returns",
+  "displayName": "Returns",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fy26page2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Date"
+              }
+            },
+            "Property": "fiscal_year"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Date",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "fiscal_year"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'FY26'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F5FA'"
+                  }
+                }
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'returns.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "returns.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "burrchart",
+      "target": "regionslicer2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categorychart",
+      "target": "regionslicer2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "producttable",
+      "target": "regionslicer2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "reasonchart",
+      "target": "regionslicer2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categorychart",
+      "target": "burrchart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categorychart",
+      "target": "reasonchart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categorychart",
+      "target": "heroone2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categorychart",
+      "target": "herotwo2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categorychart",
+      "target": "herodetail2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "producttable",
+      "target": "burrchart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "producttable",
+      "target": "reasonchart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "producttable",
+      "target": "heroone2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "producttable",
+      "target": "herotwo2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "producttable",
+      "target": "herodetail2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "burrchart",
+      "target": "heroone2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "burrchart",
+      "target": "herotwo2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "burrchart",
+      "target": "herodetail2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "reasonchart",
+      "target": "heroone2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "reasonchart",
+      "target": "herotwo2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "reasonchart",
+      "target": "herodetail2",
+      "type": "NoFilter"
+    }
+  ]
+}

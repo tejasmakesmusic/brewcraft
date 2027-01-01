@@ -1,0 +1,77 @@
+{
+  "name": "Brewcraft",
+  "dataColors": [
+    "#6555E8",
+    "#B5AFF9",
+    "#249F85",
+    "#DC4F4B",
+    "#423A87",
+    "#E5A135",
+    "#80BFDD",
+    "#8392AF"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#191B32",
+  "tableAccent": "#6555E8",
+  "good": "#07775B",
+  "neutral": "#936900",
+  "bad": "#BD4053",
+  "firstLevelElements": "#191B32",
+  "secondLevelElements": "#60647A",
+  "thirdLevelElements": "#B2B7CC",
+  "fourthLevelElements": "#E5E7F0",
+  "secondaryBackground": "#F4F5FA",
+  "maximum": "#6555E8",
+  "center": "#D3CDFD",
+  "minimum": "#F4F5FA",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#191B32"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#191B32"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#60647A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 26,
+      "color": "#191B32"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "visualTooltip": [
+          {
+            "titleFontColor": {
+              "solid": {
+                "color": "#B5AFF9"
+              }
+            },
+            "valueFontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#242142"
+              }
+            },
+            "fontFamily": "Segoe UI",
+            "fontSize": 10,
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}
