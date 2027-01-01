@@ -40,6 +40,12 @@ The memo PDF is a print of `docs/cfo_memo.md`:
 python docs/build_memo_pdf.py
 ```
 
+## The checks
+
+- `python build.py` ends with the nine tests, run from an empty database.
+- The impact column of the [data quality log](docs/data_quality_log.md) comes from `python checks/remove_one_fix.py`: it takes each fix out in a throwaway copy and rebuilds, and the tests have to notice.
+- `checks/report_matches_sql.py` needs the report open in Power BI Desktop. It compares every month, region and channel with the SQL, then connects as each security role.
+
 ## The model
 
 | Layer | What it holds |
