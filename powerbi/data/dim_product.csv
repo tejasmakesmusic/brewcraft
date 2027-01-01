@@ -1,0 +1,41 @@
+product_key,product_sku,product_name,category,is_in_catalogue
+BC-BN-01,BC-BN-01,Chikmagalur Estate,Coffee Beans,true
+BC-BN-02,BC-BN-02,Coorg Robusta,Coffee Beans,true
+BC-BN-03,BC-BN-03,Araku Valley,Coffee Beans,true
+BC-BN-04,BC-BN-04,Baba Budan Peaberry,Coffee Beans,true
+BC-BN-05,BC-BN-05,Monsoon Malabar,Coffee Beans,true
+BC-BN-06,BC-BN-06,Nilgiri Highlands,Coffee Beans,true
+BC-BN-07,BC-BN-07,Ethiopia Yirgacheffe,Coffee Beans,true
+BC-BN-08,BC-BN-08,Colombia Huila,Coffee Beans,true
+BC-BN-09,BC-BN-09,Kenya AA,Coffee Beans,true
+BC-BN-10,BC-BN-10,Sumatra Mandheling,Coffee Beans,true
+BC-BN-11,BC-BN-11,House Espresso,Coffee Beans,true
+BC-BN-12,BC-BN-12,Decaf Swiss Water,Coffee Beans,true
+BC-EQ-01,BC-EQ-01,Pour-over Kettle,Equipment,true
+BC-EQ-02,BC-EQ-02,AeroPress Kit,Equipment,true
+BC-EQ-03,BC-EQ-03,Burr Grinder Pro,Equipment,true
+BC-EQ-04,BC-EQ-04,French Press 1L,Equipment,true
+BC-EQ-05,BC-EQ-05,Moka Pot 6-cup,Equipment,true
+BC-EQ-06,BC-EQ-06,Digital Scale,Equipment,true
+BC-EQ-07,BC-EQ-07,Cold Brew Jar,Equipment,true
+BC-EQ-08,BC-EQ-08,Espresso Tamper,Equipment,true
+BC-GR-01,BC-GR-01,Filter Blend,Ground Coffee,true
+BC-GR-02,BC-GR-02,South Indian Filter,Ground Coffee,true
+BC-GR-03,BC-GR-03,French Press Coarse,Ground Coffee,true
+BC-GR-04,BC-GR-04,Moka Pot Fine,Ground Coffee,true
+BC-GR-05,BC-GR-05,Cold Brew Coarse,Ground Coffee,true
+BC-GR-06,BC-GR-06,Chicory 80/20,Ground Coffee,true
+BC-GR-07,BC-GR-07,Breakfast Blend,Ground Coffee,true
+BC-GR-08,BC-GR-08,Dark Roast Ground,Ground Coffee,true
+BC-ME-01,BC-ME-01,Ceramic Mug,Merchandise,true
+BC-ME-02,BC-ME-02,Tote Bag,Merchandise,true
+BC-ME-03,BC-ME-03,Travel Tumbler,Merchandise,true
+BC-ME-04,BC-ME-04,Barista Apron,Merchandise,true
+BC-ME-05,BC-ME-05,Not in catalogue (BC-ME-05),Merchandise,false
+BC-ME-06,BC-ME-06,Not in catalogue (BC-ME-06),Merchandise,false
+BC-SB-01,BC-SB-01,Monthly Explorer Box,Subscriptions,true
+BC-SB-02,BC-SB-02,Espresso Lover Box,Subscriptions,true
+BC-SB-03,BC-SB-03,Single Origin Box,Subscriptions,true
+BC-SB-04,BC-SB-04,Office Pack 2kg,Subscriptions,true
+BC-SB-05,BC-SB-05,Filter Fan Box,Subscriptions,true
+BC-SB-06,BC-SB-06,Decaf Box,Subscriptions,true

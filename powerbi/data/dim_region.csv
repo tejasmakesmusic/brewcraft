@@ -1,0 +1,4 @@
+region_key,region_name,country_code,currency,sort_order
+India,India,IN,INR,1
+UK,UK,GB,GBP,2
+US,US,US,USD,3
