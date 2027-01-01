@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#25213f">
+<rect width="900" height="400" rx="8" fill="#ffffff"/>
+<title>From Marketing's number to FY26 Net Revenue, in lakh rupees</title>
+<text x="30" y="34" font-size="18" font-weight="600">From Marketing's number to FY26 Net Revenue</text>
+<text x="30" y="55" font-size="13" fill="#6b6f85">&#8377; lakh</text>
+<line x1="30" y1="340" x2="870" y2="340" stroke="#c9cbd8"/>
+<rect x="40" y="203.6" width="120" height="136.4" fill="#8a8fa8"/>
+<text x="100" y="196.6" font-size="14" font-weight="600" text-anchor="middle">140.3</text>
+<text x="100" y="360" font-size="12" text-anchor="middle">Marketing's</text>
+<text x="100" y="376" font-size="12" text-anchor="middle">number</text>
+<rect x="180" y="90.0" width="120" height="113.6" fill="#5b4fe0"/>
+<text x="240" y="83.0" font-size="14" font-weight="600" text-anchor="middle">+116.9</text>
+<text x="240" y="360" font-size="12" text-anchor="middle">Pounds and dollars</text>
+<text x="240" y="376" font-size="12" text-anchor="middle">converted</text>
+<rect x="320" y="90.0" width="120" height="19.8" fill="#d9534f"/>
+<text x="380" y="83.0" font-size="14" font-weight="600" text-anchor="middle">-20.4</text>
+<text x="380" y="360" font-size="12" text-anchor="middle">Cancelled and</text>
+<text x="380" y="376" font-size="12" text-anchor="middle">pending orders</text>
+<rect x="460" y="109.8" width="120" height="11.0" fill="#d9534f"/>
+<text x="520" y="102.8" font-size="14" font-weight="600" text-anchor="middle">-11.3</text>
+<text x="520" y="360" font-size="12" text-anchor="middle">Refunds</text>
+<text x="520" y="376" font-size="12" text-anchor="middle">taken off</text>
+<rect x="600" y="120.8" width="120" height="8.8" fill="#d9534f"/>
+<text x="660" y="113.8" font-size="14" font-weight="600" text-anchor="middle">-9.1</text>
+<text x="660" y="360" font-size="12" text-anchor="middle">Everything else,</text>
+<text x="660" y="376" font-size="12" text-anchor="middle">mostly shipping</text>
+<rect x="740" y="129.6" width="120" height="210.4" fill="#25213f"/>
+<text x="800" y="122.6" font-size="14" font-weight="600" text-anchor="middle">216.4</text>
+<text x="800" y="360" font-size="12" text-anchor="middle">FY26 Net</text>
+<text x="800" y="376" font-size="12" text-anchor="middle">Revenue</text>
+</svg>

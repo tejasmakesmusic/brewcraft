@@ -11,7 +11,21 @@
 | D. CFO memo | [docs/cfo_memo.pdf](docs/cfo_memo.pdf), [as text](docs/cfo_memo.md) |
 | D. AI log | [docs/ai_log.md](docs/ai_log.md) |
 
+## Why Marketing's number is different
+
+![Bridge from Marketing's number to FY26 Net Revenue](docs/images/marketing_bridge.svg)
+
+The size of each step depends a little on the order you do them in. The full version, one correction at a time, is in [analysis/marketing_bridge.sql](analysis/marketing_bridge.sql).
+
+## The report
+
 ![Net Revenue page](docs/images/net_revenue.png)
+
+India beat its target every month, and the UK and US missed theirs every month.
+
+![Returns page](docs/images/returns.png)
+
+The Burr Grinder Pro is the odd one. 14 of the 32 sold between 4 October and 8 December 2025 came back.
 
 ## Rebuild it
 
@@ -34,6 +48,12 @@ python query.py analysis/marketing_bridge.sql
 python query.py analysis/data_quality_counts.sql
 ```
 
+The bridge chart above is drawn from the SQL:
+
+```
+python docs/build_bridge_chart.py
+```
+
 The memo PDF is a print of `docs/cfo_memo.md`:
 
 ```
@@ -47,6 +67,15 @@ python docs/build_memo_pdf.py
 - `checks/report_matches_sql.py` needs the report open in Power BI Desktop. It compares every month, region and channel with the SQL, then connects as each security role.
 
 ## The model
+
+```mermaid
+flowchart LR
+    files[Client files] --> raw --> stg --> rpt
+    rpt --> csv[CSV exports] --> pbi[Power BI report]
+    targets[Targets workbook] --> pbi
+    tests{{Nine tests}} -.check.-> stg
+    tests -.check.-> rpt
+```
 
 | Layer | What it holds |
 |---|---|
