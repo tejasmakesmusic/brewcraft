@@ -1,27 +1,35 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY24SU06",
-      "reportVersionAtImport": "5.55",
+      "reportVersionAtImport": {
+        "visual": "1.8.91",
+        "report": "2.0.91",
+        "page": "1.3.91"
+      },
       "type": "SharedResources"
     },
     "customTheme": {
       "name": "Brewcraft.json",
-      "reportVersionAtImport": "5.55",
+      "reportVersionAtImport": {
+        "visual": "1.8.91",
+        "report": "2.0.91",
+        "page": "1.3.91"
+      },
       "type": "RegisteredResources"
     }
-  },
-  "layoutOptimization": "None",
-  "settings": {
-    "useStylableVisualContainerHeader": true,
-    "defaultDrillFilterOtherVisuals": true
   },
   "resourcePackages": [
     {
       "name": "RegisteredResources",
       "type": "RegisteredResources",
       "items": [
+        {
+          "name": "Brewcraft.json",
+          "path": "Brewcraft.json",
+          "type": "CustomTheme"
+        },
         {
           "name": "netrevenue.png",
           "path": "netrevenue.png",
@@ -31,13 +39,14 @@
           "name": "returns.png",
           "path": "returns.png",
           "type": "Image"
-        },
-        {
-          "name": "Brewcraft.json",
-          "path": "Brewcraft.json",
-          "type": "CustomTheme"
         }
       ]
     }
-  ]
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "useEnhancedTooltips": false
+  },
+  "linguisticSchemaSyncVersion": 2
 }

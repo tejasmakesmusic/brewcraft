@@ -3,8 +3,8 @@ table Product
 
 	column product_key
 		dataType: string
-		isKey
 		isHidden
+		isKey
 		lineageTag: 8f3f2b24-7e8d-5c0f-8614-fd791ab3a9c9
 		summarizeBy: none
 		sourceColumn: product_key

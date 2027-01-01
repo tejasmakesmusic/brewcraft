@@ -160,6 +160,5 @@ table Metrics
 
 	partition Metrics = m
 		mode: import
-		source =
-				#table(type table [placeholder = text], {})
+		source = #table(type table [placeholder = text], {})
 

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "burrchart",
   "position": {
     "x": 52,
@@ -30,25 +30,6 @@
               "nativeQueryRef": "month_label",
               "active": true,
               "displayName": "Month"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Charts"
-                    }
-                  },
-                  "Property": "Units Returned"
-                }
-              },
-              "queryRef": "Charts.Units Returned",
-              "nativeQueryRef": "Units Returned",
-              "displayName": "Units returned"
             }
           ]
         },
@@ -85,6 +66,25 @@
               "displayName": "Share returned"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Charts"
+                    }
+                  },
+                  "Property": "Units Returned"
+                }
+              },
+              "queryRef": "Charts.Units Returned",
+              "nativeQueryRef": "Units Returned",
+              "displayName": "Units returned"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -102,8 +102,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

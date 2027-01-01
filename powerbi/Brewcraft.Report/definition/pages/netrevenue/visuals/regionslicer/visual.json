@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "regionslicer",
   "position": {
     "x": 1248,
@@ -141,7 +141,7 @@
             }
           },
           "selector": {
-            "id": "hover"
+            "id": "interaction:hover"
           }
         },
         {
@@ -166,7 +166,7 @@
             }
           },
           "selector": {
-            "id": "selected"
+            "id": "selection:selected"
           }
         }
       ],
@@ -225,7 +225,7 @@
             }
           },
           "selector": {
-            "id": "hover"
+            "id": "interaction:hover"
           }
         },
         {
@@ -250,7 +250,7 @@
             }
           },
           "selector": {
-            "id": "selected"
+            "id": "selection:selected"
           }
         }
       ],
@@ -302,7 +302,7 @@
             }
           },
           "selector": {
-            "id": "hover"
+            "id": "interaction:hover"
           }
         },
         {
@@ -320,7 +320,7 @@
             }
           },
           "selector": {
-            "id": "selected"
+            "id": "selection:selected"
           }
         }
       ],
@@ -333,13 +333,6 @@
                   "Value": "'Custom'"
                 }
               }
-            },
-            "paddingUniform": {
-              "expr": {
-                "Literal": {
-                  "Value": "4L"
-                }
-              }
             }
           },
           "selector": {
@@ -347,11 +340,6 @@
           }
         }
       ]
-    },
-    "syncGroup": {
-      "groupName": "region",
-      "fieldChanges": true,
-      "filterChanges": true
     },
     "visualContainerObjects": {
       "background": [
@@ -419,6 +407,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "region",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   }

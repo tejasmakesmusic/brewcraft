@@ -3,3 +3,5 @@ role UK
 
 	tablePermission Region = Region[region_key] = "UK"
 
+	annotation PBI_Id = c8d78ac5008948e382e2d51afdbbfcde
+

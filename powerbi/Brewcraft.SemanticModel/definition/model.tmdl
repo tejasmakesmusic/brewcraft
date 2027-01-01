@@ -6,9 +6,11 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-	annotation __PBI_TimeIntelligenceEnabled = 0
+annotation __PBI_TimeIntelligenceEnabled = 0
 
-	annotation PBI_QueryOrder = ["RepoFolder", "Metrics", "Charts", "Date", "Region", "Channel", "Product", "Customer", "Sales", "Refunds", "Targets"]
+annotation PBI_QueryOrder = ["RepoFolder", "Metrics", "Charts", "Date", "Region", "Channel", "Product", "Customer", "Sales", "Refunds", "Targets"]
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table Metrics
 ref table Charts
@@ -24,4 +26,6 @@ ref table Targets
 ref role India
 ref role UK
 ref role US
+
+ref cultureInfo en-US
 

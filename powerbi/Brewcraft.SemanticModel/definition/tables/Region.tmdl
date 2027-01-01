@@ -4,8 +4,8 @@ table Region
 
 	column region_key
 		dataType: string
-		isKey
 		isHidden
+		isKey
 		lineageTag: ab0985f9-391e-508a-a9ee-d089a5c2402d
 		summarizeBy: none
 		sourceColumn: region_key
