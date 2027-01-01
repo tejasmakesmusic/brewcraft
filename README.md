@@ -34,6 +34,12 @@ python query.py analysis/marketing_bridge.sql
 python query.py analysis/data_quality_counts.sql
 ```
 
+The memo PDF is a print of `docs/cfo_memo.md`:
+
+```
+python docs/build_memo_pdf.py
+```
+
 ## The model
 
 | Layer | What it holds |
