@@ -35,6 +35,9 @@ def run_tests(con):
 
 
 if __name__ == "__main__":
+    # Windows consoles can't print DuckDB's table borders by default, and the crash
+    # used to hide every failure after the first.
+    sys.stdout.reconfigure(encoding="utf-8")
     os.chdir(ROOT)  # the SQL uses paths relative to the repo
 
     # Start from nothing, so a pass never depends on leftovers from an old run.
