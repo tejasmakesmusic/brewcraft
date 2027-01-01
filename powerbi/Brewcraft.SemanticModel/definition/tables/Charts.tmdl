@@ -18,7 +18,7 @@ table Charts
 		displayFolder: Page text
 		lineageTag: d84aa909-fd0f-5a15-a739-ba7a1b61e0e7
 
-	measure 'Period' =
+	measure Period =
 			SELECTEDVALUE ( 'Date'[fiscal_year], "Several years" ) & ": "
 			    & FORMAT ( MIN ( 'Date'[date] ), "mmm yyyy", "en-US" ) & " to "
 			    & FORMAT ( MAX ( 'Date'[date] ), "mmm yyyy", "en-US" )
@@ -81,7 +81,7 @@ table Charts
 		lineageTag: aa1b1333-22c6-584b-a250-8ad3d98aae1d
 
 	/// The gap to target in words.
-	measure 'Headline' =
+	measure Headline =
 			IF (
 			    ISBLANK ( [Target] ),
 			    IF ( NOT ISBLANK ( [Net Revenue] ), "Targets are not set by channel" ),
@@ -207,7 +207,7 @@ table Charts
 			VAR BatchDays = FILTER ( ALL ( 'Date'[date] ), 'Date'[date] >= DATE ( 2025, 10, 4 ) && 'Date'[date] <= DATE ( 2025, 12, 8 ) )
 			VAR OtherDays = EXCEPT ( VALUES ( 'Date'[date] ), BatchDays )
 			RETURN
-			    "Of the other " & CALCULATE ( [Units Sold], OtherDays ) + 0 & " sold this year, " & CALCULATE ( [Units Back], OtherDays ) + 0 & " did"
+			    "Of the other " & CALCULATE ( [Units Sold], OtherDays ) + 0 & " sold this year, " & CALCULATE ( [Units Back], OtherDays ) + 0 & " came back"
 		displayFolder: Grinder
 		lineageTag: 05578a15-2f6f-5a9b-93db-38f60458edd3
 
@@ -228,6 +228,5 @@ table Charts
 
 	partition Charts = m
 		mode: import
-		source =
-				#table(type table [placeholder = text], {})
+		source = #table(type table [placeholder = text], {})
 
