@@ -2,7 +2,7 @@
 
 One row per issue, biggest revenue impact first.
 
-**Rows** come from [data_quality_counts.sql](../analysis/data_quality_counts.sql). **Impact** is how far Net Revenue would move, in ₹ lakh, if I had missed the issue. I measured most of these by taking the fix out and rebuilding ([remove_one_fix.py](../checks/remove_one_fix.py)). Rows marked † are a separate query, because my model never had that mistake in it. Sorted on the larger of the two years.
+**Rows** come from [data_quality_counts.sql](../analysis/data_quality_counts.sql). **Impact** is how far Net Revenue would move, in ₹ lakh, if I had missed the issue. I measured most of these by taking the fix out and rebuilding ([remove_one_fix.py](../checks/remove_one_fix.py)). Rows marked † came from one-off checks that are not in the repo. Sorted on the larger of the two years.
 
 For scale, FY26 Net Revenue is ₹216.4 lakh.
 
@@ -43,9 +43,11 @@ For scale, FY26 Net Revenue is ₹216.4 lakh.
 | 33 | `products.category` | Misspelled, mixed case, or blank | 11 | Listed distinct values | **Fix.** Take the category from the SKU prefix. Left alone, it splits return rates | None | None |
 | 34 | `customers.email` | Second account for the same person (C90001 to C90080) | 80 | Matched cleaned emails | **Fix.** Point both at the older account. Blank emails are never matched | None | None |
 | 35 | `customers.signup_date` | dd/mm/yyyy and Excel serial numbers mixed with ISO dates | 270 | Counted date shapes | **Fix.** Read all three | None | None |
-| 36 | `customers.signup_date` | After the extract (15 Jan 2027), or after the customer's first order | 6 and 59 orders | Compared dates | **Keep and flag.** I don't use signup dates | None | None |
+| 36 | `customers.signup_date` | After the extract (1 April 2026), or after the customer's first order | 6 and 59 orders | Compared dates | **Keep and flag.** I don't use signup dates | None | None |
 | 37 | `customers.email` | Blank | 30 | Null count | **Keep.** Not needed for any number | None | None |
 
 ## The check behind most of these
 
-An order header and its lines are two records of the same sale. After the fixes above, the lines add up to the header subtotal and discount on **all 11,185 orders**, to the penny. That is why I was willing to repair prices and quantities and not just throw them away.
+An order header and its lines are two records of the same sale. After the fixes above, the lines add up to the header subtotal and discount on **all 11,185 orders**, to the penny. That is why I was willing to repair prices and quantities instead of throwing them away.
+
+The memo and the code review give the currency effect as ₹116.9 lakh. That is measured before cancelled orders are removed. Row 2 gives ₹95.4 lakh, the effect on Net Revenue.

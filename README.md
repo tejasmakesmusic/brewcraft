@@ -15,7 +15,7 @@
 
 ## Rebuild it
 
-Needs Python 3.10 or later. The database is DuckDB, so there is no server to install.
+Needs Python 3.12 or later. The database is DuckDB, so there is no server to install.
 
 ```
 python -m venv .venv
@@ -43,7 +43,7 @@ python docs/build_memo_pdf.py
 ## The checks
 
 - `python build.py` ends with the nine tests, run from an empty database.
-- The impact column of the [data quality log](docs/data_quality_log.md) comes from `python checks/remove_one_fix.py`: it takes each fix out in a throwaway copy and rebuilds, and the tests have to notice.
+- The impact column of the [data quality log](docs/data_quality_log.md) comes from `python checks/remove_one_fix.py`, except the rows marked †: it takes each fix out in a throwaway copy and rebuilds, and the tests have to notice.
 - `checks/report_matches_sql.py` needs the report open in Power BI Desktop. It compares every month, region and channel with the SQL, then connects as each security role.
 
 ## The model
@@ -69,7 +69,7 @@ python docs/build_memo_pdf.py
 ## Assumptions
 
 - Marketplace `COMPLETED` means Delivered, `IN_TRANSIT` means Shipped and `PROCESSING` means Pending.
-- Marketplace orders in INR shipped to India and orders in GBP to the UK, as IT's notes say.
+- Marketplace orders in INR ship to India, and those in GBP to the UK, as IT's notes say.
 - Treasury's rate date, and return dates, are already in India time.
 - Ten web orders with impossible dates take the date of the order number just before them.
 - The US target for January to March 2026 is the one on the Revisions sheet.

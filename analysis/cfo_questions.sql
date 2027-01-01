@@ -1,4 +1,5 @@
--- Every number in docs/cfo_memo.md. Run with: python query.py analysis/cfo_questions.sql
+-- Most numbers in docs/cfo_memo.md; the rest come from analysis/marketing_bridge.sql and
+-- checks/remove_one_fix.py. Run with: python query.py analysis/cfo_questions.sql
 
 INSTALL excel;
 LOAD excel;

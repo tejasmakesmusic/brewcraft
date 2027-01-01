@@ -24,14 +24,14 @@ STYLE = """
     @page { size: A4; margin: 14mm 15mm; }
     body { font: 9.5pt/1.4 "Segoe UI", sans-serif; color: #222; }
     h1 { font-size: 15pt; margin: 0 0 2.5mm; }
-    h2 { font-size: 11pt; margin: 4.5mm 0 2mm; padding-bottom: 1mm; border-bottom: 0.7pt solid #bbb; }
-    p { margin: 0 0 2.5mm; }
-    table { border-collapse: collapse; width: 100%; margin: 0 0 3mm; font-size: 9pt; }
+    h2 { font-size: 11pt; margin: 3.5mm 0 1.5mm; padding-bottom: 1mm; border-bottom: 0.7pt solid #bbb; }
+    p { margin: 0 0 2.2mm; }
+    table { border-collapse: collapse; width: 100%; margin: 0 0 2.5mm; font-size: 9pt; }
     th, td { padding: 1.1mm 2.5mm 1.1mm 0; border-bottom: 0.5pt solid #ccc; }
     th { border-bottom: 0.9pt solid #555; }
     th.right, td.right { text-align: right; }
     ol, ul { margin: 0 0 2.5mm; padding-left: 6mm; }
-    li { margin-bottom: 1.2mm; }
+    li { margin-bottom: 1mm; }
 """
 
 

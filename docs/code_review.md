@@ -13,7 +13,7 @@
 | 3 | Joins on `order_id` alone | The marketplace uses the same order numbers, so its lines and returns attach to unrelated web orders | Join on source system + order number |
 | 4 | Adds INR, GBP and USD together | A £100 order counts as ₹100. This is the biggest error in Marketing's number: ₹116.9 lakh | Convert at Treasury's latest rate on or before the date |
 | 5 | Reads `orders_web` only | Misses the marketplace: ₹58.4 lakh of FY26 Net Revenue, and the fastest-growing part | Include both channels |
-| 6 | `status = 'Delivered'` | Finance also counts Shipped and Returned. It misses "delivered", "DELIVERED" and "Delivered " too. 567 valid web orders are lost in FY26 | Clean the status, then use Finance's three |
+| 6 | `status = 'Delivered'` | Finance also counts Shipped and Returned. It misses "delivered", "DELIVERED" and "Delivered " too. 563 valid web orders are lost in FY26 | Clean the status, then use Finance's three |
 | 7 | `order_total` used as revenue | It includes shipping, and 40 totals ignore the discount | Quantity × price - line discount |
 
 ## Should fix
