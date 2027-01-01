@@ -2,7 +2,7 @@
 
 **To:** CFO, Brewcraft Coffee Co. **From:** Tejaswa, Incubyte. **Data:** extract of 1 April 2026
 
-**FY26 Net Revenue was ₹2,16,41,554.** That is ₹7.6 lakh short of target and 11.4% up on FY25. Finance was right: Marketing's ₹1,40,30,048 is ₹76 lakh too low.
+**FY26 Net Revenue was ₹216.4 lakh.** That is ₹7.6 lakh short of target and 11.4% up on FY25. Finance was right: Marketing's ₹140.3 lakh is ₹76.1 lakh too low.
 
 ## 1. Targets: India beat its target, the UK and US missed theirs every month
 
