@@ -116,13 +116,27 @@ def print_pdf(html_file, pdf_file):
             sys.exit("Edge did not finish printing within 60 seconds")
 
 
+def strip_print_time(pdf_file, title):
+    """Edge stamps the time of the print into the file, so two rebuilds would differ
+    in bytes and git would report a change where there is none. Rewrite without the
+    dates, and with the memo's own title rather than the temp file's name."""
+    reader = pypdf.PdfReader(pdf_file)
+    writer = pypdf.PdfWriter()
+    writer.append(reader)
+    writer.add_metadata({"/Title": title,
+                         "/Producer": (reader.metadata or {}).get("/Producer", "")})
+    with pdf_file.open("wb") as fh:
+        writer.write(fh)
+
+
 def main():
     # The memo is full of rupee signs, and Windows consoles print them badly.
     sys.stdout.reconfigure(encoding="utf-8")
     if not Path(EDGE).exists():
         sys.exit("could not find Edge, which prints the PDF")
 
-    body = to_html(MD_FILE.read_text(encoding="utf-8"))
+    markdown = MD_FILE.read_text(encoding="utf-8")
+    body = to_html(markdown)
     with tempfile.TemporaryDirectory() as work:
         page = Path(work) / "memo.html"
         page.write_text(
@@ -133,6 +147,7 @@ def main():
 
     if not PDF_FILE.exists():
         sys.exit("Edge printed no PDF")
+    strip_print_time(PDF_FILE, markdown.splitlines()[0].lstrip("# ").strip())
     pages = len(pypdf.PdfReader(PDF_FILE).pages)
     if pages != 1:
         sys.exit(f"the memo now spans {pages} pages")
