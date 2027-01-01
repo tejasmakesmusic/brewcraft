@@ -18,8 +18,7 @@ WITH cleaned AS (
             WHEN 'usa'            THEN 'US'
             WHEN 'u.s.'           THEN 'US'
             WHEN 'united states'  THEN 'US'
-            ELSE 'Unknown'
-        END                                 AS crm_region,
+        END                                 AS region,
         -- Three formats: ISO, dd/mm/yyyy, and Excel serial numbers.
         coalesce(
             try_strptime(signup_date, '%Y-%m-%d')::DATE,
@@ -39,7 +38,12 @@ SELECT
     END                                     AS customer_key,
     full_name,
     email,
-    crm_region,
+    -- 25 countries are blank. A duplicate account sometimes knows the answer.
+    coalesce(
+        region,
+        CASE WHEN email IS NOT NULL THEN max(region) OVER (PARTITION BY email) END,
+        'Unknown'
+    )                                       AS crm_region,
     signup_date,
     -- The extract was taken on 1 April 2026.
     signup_date > DATE '2026-04-01'         AS has_future_signup,
