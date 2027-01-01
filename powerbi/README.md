@@ -28,3 +28,5 @@ Each role saw only its own region: India ₹120.1 lakh, UK ₹58.5 lakh, US ₹3
 1. Run `python build.py`, which writes `powerbi/data`.
 2. In Power BI: Transform data > Edit parameters. Set `RepoFolder` to the folder where you cloned this repo.
 3. Refresh.
+
+The saved `.pbix` still has the old folder in it, so set the parameter there too.

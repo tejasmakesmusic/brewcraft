@@ -1,5 +1,5 @@
 /// Folder this repo was cloned to. Change it once, then refresh.
-expression RepoFolder = "C:\brewcraft-assessment" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression RepoFolder = "C:\Users\tejas\brewcraft" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 1b6d0de1-3b41-5021-8af3-0a5a1bbf261c
 
 	annotation PBI_ResultType = Text
