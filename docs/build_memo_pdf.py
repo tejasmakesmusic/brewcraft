@@ -102,7 +102,7 @@ def to_html(markdown):
 
 
 def print_pdf(html_file, pdf_file):
-    pdf_file.unlink(missing_ok=True)  # so a failed run can't leave last month's memo behind
+    pdf_file.unlink(missing_ok=True)  # so a failed run can't leave the last run's memo behind
     with tempfile.TemporaryDirectory() as work:
         # Headless Edge insists on a profile; give it a throwaway one.
         try:

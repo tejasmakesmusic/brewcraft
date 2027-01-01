@@ -57,6 +57,7 @@ SELECT
     crm_region,
     true                                            AS is_in_crm
 FROM stg.customers
+-- One row per merged customer: keep the account the duplicates point at.
 WHERE customer_id = customer_key
   AND NOT is_test_account
 
